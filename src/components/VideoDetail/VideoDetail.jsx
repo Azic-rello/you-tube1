@@ -128,7 +128,15 @@ const VideoDetail = () => {
           </Stack>
         </Box>
 
-        <Box width="25%">
+        <Box
+          width={{ xs: "100%", md: "25%" }}
+          px={2}
+          py={{ md: 1, xs: 5 }}
+          justifyContent={"center"}
+          alignItems={"center"}
+          overflow={"scroll"}
+          maxHeight={"120vh"}
+        >
           <Video video={relatedVideo} />
         </Box>
       </Box>
