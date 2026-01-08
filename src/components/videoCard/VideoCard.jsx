@@ -6,53 +6,62 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { colors } from "../../constants/colors";
 import moment from "moment";
 import { CheckCircle } from "@mui/icons-material";
+import { Link } from "react-router-dom";
+import { colors } from "../../constants/colors";
 
 const VideoCard = ({ video }) => {
+  const videoId = video?.id?.videoId;
+
+  if (!videoId) return null;
+
   return (
-    <>
-      <Card sx={{ width: "320px", boxShadow: "none", borderRadius: 0 }}>
+    <Card sx={{ width: "320px", boxShadow: "none", borderRadius: 0 }}>
+      <Link to={`/video/${videoId}`}>
         <CardMedia
-          image={video.snippet?.thumbnails?.high?.url}
-          alt={video?.title}
+          image={video?.snippet?.thumbnails?.high?.url}
+          alt={video?.snippet?.title}
           sx={{ width: "360px", height: "180px" }}
         />
-        <CardContent
-          sx={{
-            backgroun: colors.color,
-            height: "200px",
-            position: "relative",
-          }}
+      </Link>
+
+      <CardContent
+        sx={{
+          background: colors.color,
+          height: "200px",
+          position: "relative",
+        }}
+      >
+        <Link to={`/video/${videoId}`} style={{ textDecoration: "none" }}>
+          <Typography my={1} sx={{ opacity: 0.6 }}>
+            {moment(video?.snippet?.publishedAt).fromNow()}
+          </Typography>
+
+          <Typography variant="subtitle1" fontWeight="bold">
+            {video?.snippet?.title?.slice(0, 50)}
+          </Typography>
+
+          <Typography variant="subtitle2" sx={{ opacity: 0.6 }}>
+            {video?.snippet?.description?.slice(0, 80)}
+          </Typography>
+        </Link>
+
+        <Stack
+          direction="row"
+          position="absolute"
+          bottom="10px"
+          alignItems="center"
+          gap={1}
         >
-          <>
-            <Typography my={5} sx={{ opacity: "4" }}>
-              {moment(video?.snippet?.publisheAt).fromNow()}
-            </Typography>
-            <Typography variant="subtitle1" fontWeight={"bold"}>
-              {video?.snippet?.title.slice(0, 50)}
-            </Typography>
-            <Typography variant="subtitle1" sx={{ opacity: ".6" }}>
-              {video?.snippet?.description.slice(0, 80)}
-            </Typography>
-          </>
-          <>
-            <Stack
-              direction={"row"}
-              position={"absolute"}
-              bottom={"150px"}
-              alignItems={"center"}
-              gap={"5px"}
-            >
-              <Avatar src={video?.snippet?.thumbnails?.high?.url} />
-              <Typography>{video?.snippet?.channelTitle}</Typography>
-              <CheckCircle sx={{ fontSize: "12px", color: "gray" }} />
-            </Stack>
-          </>
-        </CardContent>
-      </Card>
-    </>
+          <Avatar src={video?.snippet?.thumbnails?.high?.url} />
+          <Typography variant="body2">
+            {video?.snippet?.channelTitle}
+          </Typography>
+          <CheckCircle sx={{ fontSize: 12, color: "gray" }} />
+        </Stack>
+      </CardContent>
+    </Card>
   );
 };
 

@@ -1,7 +1,6 @@
 import { Avatar, Box, Stack, Typography } from "@mui/material";
 import youtubeLogo from "../../../public/assets/Logo/youtube.png";
-import { Search } from "../../index";
-import { colors } from "../../constants/colors";
+import { SearchBar } from "../../index";
 import { GrAdd } from "react-icons/gr";
 import { GoBell } from "react-icons/go";
 
@@ -18,7 +17,7 @@ const Navbar = () => {
         bgcolor={"gray"}
       >
         <img width={"150px"} src={youtubeLogo} alt="jpg" />
-        <Search />
+        <SearchBar />
         <Box
           sx={{ display: "flex", justifyContent: "space-between" }}
           alignItems={"center"}

@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import { Route, Routes } from "react-router-dom";
-import { Main, Channel, Search, Video, Navbar } from "../../index";
+import { Main, Channel, Navbar, Search, VideoDetail } from "../../index";
 
 const App = () => {
   return (
@@ -10,7 +10,7 @@ const App = () => {
         <Route path="/" element={<Main />} />
         <Route path="/channel/:id" element={<Channel />} />
         <Route path="/search/:id" element={<Search />} />
-        <Route path="/video/:id" element={<Video />} />
+        <Route path="/video/:id" element={<VideoDetail />} />
       </Routes>
     </Box>
   );
